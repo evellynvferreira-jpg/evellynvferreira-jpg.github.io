@@ -8,7 +8,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: sans-serif; background-color: #f4f4f4; padding-bottom: 50px; }
 
-        
         section.banner {
             width: 100%;
             height: 450px;
@@ -31,9 +30,28 @@
             border: 2px solid #ffcc00;
             z-index: 10;
             cursor: pointer;
+            transition: 0.3s;
         }
+        .btn-admin:hover { background-color: #ffcc00; color: #000; }
 
-        
+        .btn-login {
+            position: absolute;
+            top: 20px;
+            right: 170px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: 2px solid #28a745;
+            z-index: 10;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-login:hover { background-color: #28a745; color: white; }
+
         .cart-icon {
             position: fixed;
             top: 20px;
@@ -67,7 +85,9 @@
         #cart-items { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
         .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; padding: 5px; border-bottom: 1px solid #eee; font-size: 14px; }
 
-        
+        .cart-inputs { margin-top: 15px; }
+        .cart-inputs input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+
         .dept-title { background-color: #ffcc00; padding: 12px; text-align: center; margin: 30px 0 15px 0; text-transform: uppercase; font-weight: bold; }
         .container-produtos { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 10px; max-width: 1300px; margin: 0 auto; }
         
@@ -93,7 +113,8 @@
         }
         .btn-add:hover { background: #218838; }
         
-        .btn-finalizar { background: #25d366; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; font-size: 16px; }
+        .btn-finalizar { background: #25d366; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; font-size: 16px; transition: 0.2s; }
+        .btn-finalizar:hover { background: #1ebc5a; }
     </style>
 </head>
 <body>
@@ -105,13 +126,24 @@
             <h2>Meu Carrinho</h2>
             <button onclick="toggleCart()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
         </div>
+        
         <div id="cart-items"></div>
-        <div style="font-weight:bold; font-size:1.2rem; padding:15px 0; border-top: 1px solid #ddd;">Total: R$ <span id="cart-total">0.00</span></div>
+        
+        <div class="cart-inputs">
+            <input type="text" id="cliente-nome" placeholder="Seu Nome">
+            <input type="text" id="cliente-endereco" placeholder="Endereço de Entrega">
+            <input type="text" id="cliente-telefone" placeholder="Telefone">
+        </div>
+
+        <div style="font-weight:bold; font-size:1.2rem; padding:15px 0; border-top: 1px solid #ddd;">
+            Total: R$ <span id="cart-total">0.00</span>
+        </div>
         <button class="btn-finalizar" onclick="finalizarWhatsApp()">Finalizar no WhatsApp</button>
     </div>
 
     <section class="banner"> 
         <img src="saovicente.webp" alt="Banner São Vicente">
+        <a href="login.html" class="btn-login">👤 Entrar </a>
         <a href="#" class="btn-admin" id="bntEditar">⚙️ Editar Preços</a>
     </section>
 
@@ -188,96 +220,108 @@
     </div>
 
     <script>
-       //  Classe Produto
-class Produto {
-    constructor(nome, preco) {
-        this.nome = nome;   // atributo
-        this.preco = preco; // atributo
-    }
-}
-
-// Classe Carrinho
-class Carrinho {
-    constructor() {
-        this.itens = []; // atributo
-    }
-
-    adicionar(produto) { // método
-        this.itens.push(produto);
-    }
-
-    calcularTotal() { // método
-        return this.itens.reduce((total, item) => total + item.preco, 0);
-    }
-
-    quantidade() { // método
-        return this.itens.length;
-    }
-}
-
-//  Classe Interface (tela)
-class UI {
-    static toggleCart() {
-        document.getElementById('cart-sidebar').classList.toggle('open');
-    }
-
-    static atualizar(carrinho) {
-        const itensDiv = document.getElementById('cart-items');
-        const totalTexto = document.getElementById('cart-total');
-        const contador = document.getElementById('cart-count');
-
-        itensDiv.innerHTML = "";
-
-        carrinho.itens.forEach(item => {
-            itensDiv.innerHTML += `
-                <div class="cart-item">
-                    <span>${item.nome}</span>
-                    <span>R$ ${item.preco.toFixed(2)}</span>
-                </div>`;
-        });
-
-        totalTexto.innerText = carrinho.calcularTotal().toFixed(2);
-        contador.innerText = carrinho.quantidade();
-    }
-}
-
-//  Classe Pedido (WhatsApp)
-class Pedido {
-    static finalizar(carrinho) {
-        if (carrinho.quantidade() === 0) {
-            alert("Seu carrinho está vazio!");
-            return;
+        // Classe Produto
+        class Produto {
+            constructor(nome, preco) {
+                this.nome = nome;
+                this.preco = preco;
+            }
         }
 
-        let msg = "🛒 *Novo Pedido - São Vicente*\n\n";
+        // Classe Carrinho
+        class Carrinho {
+            constructor() {
+                this.itens = [];
+            }
 
-        carrinho.itens.forEach(item => {
-            msg += `• ${item.nome}: R$ ${item.preco.toFixed(2)}\n`;
-        });
+            adicionar(produto) {
+                this.itens.push(produto);
+            }
 
-        msg += `\n*Total: R$ ${carrinho.calcularTotal().toFixed(2)}*`;
+            calcularTotal() {
+                return this.itens.reduce((total, item) => total + item.preco, 0);
+            }
 
-        window.open(`https://wa.me/5519999999999?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-}
+            quantidade() {
+                return this.itens.length;
+            }
+        }
 
-//  Instância (objeto real)
-const carrinho = new Carrinho();
+        // Classe Interface (tela)
+        class UI {
+            static toggleCart() {
+                document.getElementById('cart-sidebar').classList.toggle('open');
+            }
 
-//  Funções usadas no HTML
-function adicionar(nome, preco) {
-    const produto = new Produto(nome, preco);
-    carrinho.adicionar(produto);
-    UI.atualizar(carrinho);
-}
+            static atualizar(carrinho) {
+                const itensDiv = document.getElementById('cart-items');
+                const totalTexto = document.getElementById('cart-total');
+                const contador = document.getElementById('cart-count');
 
-function toggleCart() {
-    UI.toggleCart();
-}
+                itensDiv.innerHTML = "";
 
-function finalizarWhatsApp() {
-    Pedido.finalizar(carrinho);
-}
+                carrinho.itens.forEach(item => {
+                    itensDiv.innerHTML += `
+                        <div class="cart-item">
+                            <span>${item.nome}</span>
+                            <span>R$ ${item.preco.toFixed(2)}</span>
+                        </div>`;
+                });
+
+                totalTexto.innerText = carrinho.calcularTotal().toFixed(2);
+                contador.innerText = carrinho.quantidade();
+            }
+        }
+
+        // Classe Pedido (WhatsApp)
+        class Pedido {
+            static finalizar(carrinho) {
+                const nome = document.getElementById('cliente-nome').value;
+                const telefone = document.getElementById('cliente-telefone').value;
+                const endereco = document.getElementById('cliente-endereco').value;
+
+                if (!nome || !telefone || !endereco) {
+                    alert("Preencha todos os dados do cliente!");
+                    return;
+                }
+
+                if (carrinho.quantidade() === 0) {
+                    alert("Seu carrinho está vazio!");
+                    return;
+                }
+
+                let msg = "🛒 *Novo Pedido - São Vicente*\n\n";
+                msg += ` Nome: ${nome}\n`;
+                msg += ` Telefone: ${telefone}\n`;
+                msg += ` Endereço: ${endereco}\n\n`;
+
+                carrinho.itens.forEach(item => {
+                    msg += `• ${item.nome}: R$ ${item.preco.toFixed(2)}\n`;
+                });
+
+                msg += `\n*Total: R$ ${carrinho.calcularTotal().toFixed(2)}*`;
+
+                window.open(`https://wa.me/5519999999999?text=${encodeURIComponent(msg)}`, '_blank');
+            }
+        }
+
+        // Instância (objeto real)
+        const carrinho = new Carrinho();
+
+        // Funções usadas no HTML
+        function adicionar(nome, preco) {
+            const produto = new Produto(nome, preco);
+            carrinho.adicionar(produto);
+            UI.atualizar(carrinho);
+        }
+
+        function toggleCart() {
+            UI.toggleCart();
+        }
+
+        function finalizarWhatsApp() {
+            Pedido.finalizar(carrinho);
+        }
     </script>
 </body>
 </html>

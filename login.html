@@ -1,0 +1,22 @@
+<form action="index.html" method="POST">
+    <label>Usuário:</label>
+    <input type="text" name="usuario" required placeholder="usuario">
+
+    <label>Senha:</label>
+    <input type="password" name="senha" required placeholder="senha">
+
+    <button type="submit">Entrar</button>
+</form>
+
+<script>
+ if (Usuário == "admin" && Senha == "12345"){
+        
+  alert("Ação realizada com sucesso! Você será redirecionado.");
+  
+  window.location.href = "index.html"
+ } else {
+    alert ("senha ou usuario incorreto")
+ }
+
+
+</script>
