@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas São Vicente - Completo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: sans-serif; background-color: #f4f4f4; padding-bottom: 50px; }
+
+        
+        section.banner {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+        section.banner img { width: 100%; height: 100%; object-fit: cover; }
+
+        .btn-admin {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: 2px solid #ffcc00;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ffcc00;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 100;
+            font-weight: bold;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            z-index: 1000;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.open { right: 0; }
+
+        .cart-header { display: flex; justify-content: space-between; border-bottom: 2px solid #ffcc00; padding-bottom: 10px; }
+        #cart-items { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; padding: 5px; border-bottom: 1px solid #eee; font-size: 14px; }
+
+        
+        .dept-title { background-color: #ffcc00; padding: 12px; text-align: center; margin: 30px 0 15px 0; text-transform: uppercase; font-weight: bold; }
+        .container-produtos { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 10px; max-width: 1300px; margin: 0 auto; }
+        
+        .card { 
+            width: calc(25% - 20px); 
+            min-width: 200px; 
+            background: white; 
+            border-radius: 10px; 
+            padding: 15px; 
+            text-align: center; 
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+        .card:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 10px; }
+        .card h3 { font-size: 16px; height: 40px; overflow: hidden; color: #333; }
+
+        .price { background-color: #ffcc00; font-weight: bold; padding: 8px; border-radius: 5px; margin: 10px 0; font-size: 18px; }
+        
+        .btn-add { 
+            background: #28a745; color: white; border: none; padding: 10px; 
+            width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s;
+        }
+        .btn-add:hover { background: #218838; }
+        
+        .btn-finalizar { background: #25d366; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <div class="cart-icon" onclick="toggleCart()">🛒 Itens: <span id="cart-count">0</span></div>
+    
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Meu Carrinho</h2>
+            <button onclick="toggleCart()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="cart-items"></div>
+        <div style="font-weight:bold; font-size:1.2rem; padding:15px 0; border-top: 1px solid #ddd;">Total: R$ <span id="cart-total">0.00</span></div>
+        <button class="btn-finalizar" onclick="finalizarWhatsApp()">Finalizar no WhatsApp</button>
+    </div>
+
+    <section class="banner"> 
+        <img src="saovicente.webp" alt="Banner São Vicente">
+        <a href="#" class="btn-admin" id="bntEditar">⚙️ Editar Preços</a>
+    </section>
+
+    <h2 class="dept-title"> Mercearia e Bebidas</h2>
+    <div class="container-produtos">
+        <div class="card">
+            <img src="suco.webp" alt="suco">
+            <h3>Suco de Laranja</h3>
+            <div class="price">8.00</div>
+            <button class="btn-add" onclick="adicionar('Suco de Laranja', 8.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="energetico.webp" alt="redbull">
+            <h3>Red Bull</h3>
+            <div class="price">10.00</div>
+            <button class="btn-add" onclick="adicionar('Red Bull', 10.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="leite.webp" alt="leite">
+            <h3>Leite Italac</h3>
+            <div class="price">5.00</div>
+            <button class="btn-add" onclick="adicionar('Leite Italac', 5.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="manteiga.webp" alt="manteiga">
+            <h3>Manteiga Qualy</h3>
+            <div class="price">5.00</div>
+            <button class="btn-add" onclick="adicionar('Manteiga Qualy', 5.00)">Adicionar</button>
+        </div>
+    </div>
+
+    <h2 class="dept-title"> Hortifruti e Açougue</h2>
+    <div class="container-produtos">
+        <div class="card">
+            <img src="uva verde.webp" alt="uva">
+            <h3>Uva Verde</h3>
+            <div class="price">12.00</div>
+            <button class="btn-add" onclick="adicionar('Uva Verde', 12.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="banana.webp" alt="banana">
+            <h3>Banana Nanica</h3>
+            <div class="price">8.00</div>
+            <button class="btn-add" onclick="adicionar('Banana Nanica', 8.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="mamao.webp" alt="mamao">
+            <h3>Mamão Papaya</h3>
+            <div class="price">5.00</div>
+            <button class="btn-add" onclick="adicionar('Mamão Papaya', 5.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="coxinhadaasa.jpg" alt="coxinha">
+            <h3>Coxinha da Asa</h3>
+            <div class="price">15.00</div>
+            <button class="btn-add" onclick="adicionar('Coxinha da Asa', 15.00)">Adicionar</button>
+        </div>
+    </div>
+
+    <h2 class="dept-title">Limpeza</h2>
+    <div class="container-produtos">
+        <div class="card">
+            <img src="sabao.webp" alt="sabao">
+            <h3>Sabão Tixan</h3>
+            <div class="price">8.00</div>
+            <button class="btn-add" onclick="adicionar('Sabão Tixan', 8.00)">Adicionar</button>
+        </div>
+        <div class="card">
+            <img src="detergente.webp" alt="detergente">
+            <h3>Detergente Ypê</h3>
+            <div class="price">3.00</div>
+            <button class="btn-add" onclick="adicionar('Detergente Ypê', 3.00)">Adicionar</button>
+        </div>
+    </div>
+
+    <script>
+       //  Classe Produto
+class Produto {
+    constructor(nome, preco) {
+        this.nome = nome;   // atributo
+        this.preco = preco; // atributo
+    }
+}
+
+// Classe Carrinho
+class Carrinho {
+    constructor() {
+        this.itens = []; // atributo
+    }
+
+    adicionar(produto) { // método
+        this.itens.push(produto);
+    }
+
+    calcularTotal() { // método
+        return this.itens.reduce((total, item) => total + item.preco, 0);
+    }
+
+    quantidade() { // método
+        return this.itens.length;
+    }
+}
+
+//  Classe Interface (tela)
+class UI {
+    static toggleCart() {
+        document.getElementById('cart-sidebar').classList.toggle('open');
+    }
+
+    static atualizar(carrinho) {
+        const itensDiv = document.getElementById('cart-items');
+        const totalTexto = document.getElementById('cart-total');
+        const contador = document.getElementById('cart-count');
+
+        itensDiv.innerHTML = "";
+
+        carrinho.itens.forEach(item => {
+            itensDiv.innerHTML += `
+                <div class="cart-item">
+                    <span>${item.nome}</span>
+                    <span>R$ ${item.preco.toFixed(2)}</span>
+                </div>`;
+        });
+
+        totalTexto.innerText = carrinho.calcularTotal().toFixed(2);
+        contador.innerText = carrinho.quantidade();
+    }
+}
+
+//  Classe Pedido (WhatsApp)
+class Pedido {
+    static finalizar(carrinho) {
+        if (carrinho.quantidade() === 0) {
+            alert("Seu carrinho está vazio!");
+            return;
+        }
+
+        let msg = "🛒 *Novo Pedido - São Vicente*\n\n";
+
+        carrinho.itens.forEach(item => {
+            msg += `• ${item.nome}: R$ ${item.preco.toFixed(2)}\n`;
+        });
+
+        msg += `\n*Total: R$ ${carrinho.calcularTotal().toFixed(2)}*`;
+
+        window.open(`https://wa.me/5519999999999?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+}
+
+//  Instância (objeto real)
+const carrinho = new Carrinho();
+
+//  Funções usadas no HTML
+function adicionar(nome, preco) {
+    const produto = new Produto(nome, preco);
+    carrinho.adicionar(produto);
+    UI.atualizar(carrinho);
+}
+
+function toggleCart() {
+    UI.toggleCart();
+}
+
+function finalizarWhatsApp() {
+    Pedido.finalizar(carrinho);
+}
+    </script>
+</body>
+</html>
